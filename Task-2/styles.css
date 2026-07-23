@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    padding: 16px;
+}
+
+.calculator {
+    background-color: #1a1a2e;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 360px;
+    min-width: 280px;
+    padding: 24px;
+}
+
+/* --- Display Area --- */
+.display-container {
+    background-color: #16213e;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.expression {
+    font-size: 14px;
+    color: #a0a0b0;
+    min-height: 20px;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    line-height: 1.4;
+    transition: color 0.2s ease;
+}
+
+.display {
+    font-size: 36px;
+    font-weight: 300;
+    color: #ffffff;
+    word-break: break-all;
+    text-align: right;
+    width: 100%;
+    line-height: 1.2;
+    transition: font-size 0.15s ease;
+}
+
+/* Shrink font for very long numbers */
+.display[data-length="long"] {
+    font-size: 24px;
+}
+
+/* --- Buttons Grid --- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    border: none;
+    font-size: 22px;
+    font-weight: 500;
+    padding: 18px 8px;
+    cursor: pointer;
+    border-radius: 10px;
+    background-color: #0f3460;
+    color: #ffffff;
+    transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+button:hover {
+    background-color: #1a4a7a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:active {
+    transform: scale(0.95);
+    background-color: #0d2b52;
+}
+
+button:focus-visible {
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.6);
+}
+
+/* --- Number / Default Buttons --- */
+button[data-action="number"],
+button[data-action="decimal"] {
+    background-color: #0f3460;
+}
+
+button[data-action="number"]:hover,
+button[data-action="decimal"]:hover {
+    background-color: #1a4a7a;
+}
+
+button[data-action="number"]:active,
+button[data-action="decimal"]:active {
+    background-color: #0d2b52;
+}
+
+/* --- Operator Buttons --- */
+.operator {
+    background-color: #e94560 !important;
+    color: #ffffff !important;
+}
+
+.operator:hover {
+    background-color: #ff6b81 !important;
+}
+
+.operator:active {
+    background-color: #c0392b !important;
+}
+
+/* --- Clear / Delete Buttons --- */
+.clear,
+.delete {
+    background-color: #533483 !important;
+    color: #ffffff !important;
+}
+
+.clear:hover,
+.delete:hover {
+    background-color: #6c4fa3 !important;
+}
+
+.clear:active,
+.delete:active {
+    background-color: #3d2065 !important;
+}
+
+/* --- Negate / Percent Buttons --- */
+.negate,
+.percent {
+    background-color: #1a3a5c !important;
+    color: #ffffff !important;
+}
+
+.negate:hover,
+.percent:hover {
+    background-color: #2a5a8c !important;
+}
+
+.negate:active,
+.percent:active {
+    background-color: #0f2a3c !important;
+}
+
+/* --- Equals Button --- */
+.equals {
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: #ffffff !important;
+    grid-column: span 1;
+    font-size: 26px;
+}
+
+.equals:hover {
+    background: linear-gradient(135deg, #7b93f5, #8b5fbf) !important;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+.equals:active {
+    transform: scale(0.95);
+}
+
+/* --- Responsive --- */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 16px;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 14px 6px;
+        border-radius: 8px;
+    }
+
+    .display {
+        font-size: 30px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+}
